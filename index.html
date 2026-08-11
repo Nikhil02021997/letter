@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>For You ❤️</title>
+
+
+    <!-- Fonts -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        html,
+        body {
+
+            width: 100%;
+            height: 100%;
+
+        }
+
+
+        body {
+
+            overflow: hidden;
+
+            font-family:
+                "Libre Baskerville",
+                Georgia,
+                serif;
+
+            color: #49383b;
+
+            background:
+
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(255, 210, 220, 0.5),
+                    transparent 25%
+                ),
+
+                radial-gradient(
+                    circle at 85% 80%,
+                    rgba(255, 190, 210, 0.35),
+                    transparent 30%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #cdb4a9,
+                    #ead8ca,
+                    #c8ada5
+                );
+
+        }
+
+
+        /* =====================================================
+           BACKGROUND
+        ===================================================== */
+
+        .background {
+
+            position: fixed;
+
+            inset: 0;
+
+            overflow: hidden;
+
+            pointer-events: none;
+
+            z-index: 1;
+
+        }
+
+
+        .glow {
+
+            position: absolute;
+
+            width: 400px;
+            height: 400px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 180, 200, 0.16);
+
+            filter: blur(80px);
+
+            animation: glowMove 8s ease-in-out infinite alternate;
+
+        }
+
+
+        .glow.one {
+
+            top: -150px;
+            left: -100px;
+
+        }
+
+
+        .glow.two {
+
+            right: -150px;
+            bottom: -150px;
+
+            animation-delay: 2s;
+
+        }
+
+
+        @keyframes glowMove {
+
+            from {
+                transform: translate(0, 0);
+            }
+
+            to {
+                transform: translate(80px, 40px);
+            }
+
+        }
+
+
+        /* =====================================================
+           FLOATING HEARTS
+        ===================================================== */
+
+        .floating-heart {
+
+            position: absolute;
+
+            bottom: -50px;
+
+            color: rgba(255, 100, 130, 0.55);
+
+            animation:
+                heartFloat linear forwards;
+
+            text-shadow:
+                0 4px 12px rgba(150, 50, 70, 0.2);
+
+        }
+
+
+        @keyframes heartFloat {
+
+            0% {
+
+                transform:
+                    translateY(0)
+                    rotate(0deg)
+                    scale(0.8);
+
+                opacity: 0;
+
+            }
+
+            15% {
+
+                opacity: 0.8;
+
+            }
+
+            100% {
+
+                transform:
+                    translateY(-115vh)
+                    rotate(360deg)
+                    scale(1.2);
+
+                opacity: 0;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           MAIN PAGE
+        ===================================================== */
+
+        .page {
+
+            position: relative;
+
+            z-index: 5;
+
+            width: 100%;
+            height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+        }
+
+
+        /* =====================================================
+           PAPER
+        ===================================================== */
+
+        .paper {
+
+            position: relative;
+
+            width: min(650px, 82vw);
+
+            min-height: 570px;
+
+            max-height: 78vh;
+
+            padding: 55px 65px;
+
+            overflow-y: auto;
+
+            border-radius: 5px;
+
+            background:
+
+                linear-gradient(
+                    rgba(255, 252, 245, 0.97),
+                    rgba(255, 248, 239, 0.96)
+                );
+
+            box-shadow:
+
+                0 30px 70px
+                rgba(60, 35, 35, 0.28),
+
+                0 5px 15px
+                rgba(60, 35, 35, 0.12);
+
+            border:
+                1px solid
+                rgba(120, 70, 70, 0.12);
+
+            animation:
+                paperAppear 1s ease;
+
+        }
+
+
+        @keyframes paperAppear {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(30px)
+                    rotateX(8deg);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    rotateX(0);
+
+            }
+
+        }
+
+
+        /* paper lines */
+
+        .paper::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent 0,
+                    transparent 31px,
+                    rgba(110, 130, 150, 0.055) 32px
+                );
+
+            pointer-events: none;
+
+        }
+
+
+        .content {
+
+            position: relative;
+
+            z-index: 2;
+
+            text-align: center;
+
+        }
+
+
+        /* =====================================================
+           HEADING
+        ===================================================== */
+
+        .small-title {
+
+            font-family: "Caveat", cursive;
+
+            font-size: 28px;
+
+            color: #8b4c5d;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        h1 {
+
+            font-family: "Caveat", cursive;
+
+            font-size: clamp(42px, 6vw, 58px);
+
+            font-weight: 600;
+
+            color: #783d50;
+
+            margin-bottom: 25px;
+
+            line-height: 1;
+
+        }
+
+
+        .heart-title {
+
+            display: inline-block;
+
+            animation:
+                heartbeat 1.5s ease-in-out infinite;
+
+        }
+
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+
+                transform: scale(1);
+
+            }
+
+            50% {
+
+                transform: scale(1.18);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           MESSAGE
+        ===================================================== */
+
+        .intro {
+
+            font-size: 15px;
+
+            line-height: 1.9;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .divider {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin: 25px 0;
+
+            color: #e28b9d;
+
+        }
+
+
+        .divider::before,
+        .divider::after {
+
+            content: "";
+
+            height: 1px;
+
+            flex: 1;
+
+            background:
+                linear-gradient(
+                    to right,
+                    transparent,
+                    #e9a3b1
+                );
+
+        }
+
+
+        .divider::after {
+
+            background:
+                linear-gradient(
+                    to left,
+                    transparent,
+                    #e9a3b1
+                );
+
+        }
+
+
+        .truth-list {
+
+            list-style: none;
+
+            text-align: left;
+
+            width: fit-content;
+
+            margin: 0 auto 25px;
+
+        }
+
+
+        .truth-list li {
+
+            margin: 12px 0;
+
+            font-size: 15px;
+
+        }
+
+
+        .truth-list li::before {
+
+            content: "♥";
+
+            color: #ed7188;
+
+            margin-right: 10px;
+
+        }
+
+
+        .truth {
+
+            font-family: "Caveat", cursive;
+
+            font-size: 29px;
+
+            line-height: 1.3;
+
+            font-weight: 600;
+
+            color: #873d52;
+
+            margin: 22px auto;
+
+            max-width: 500px;
+
+        }
+
+
+        .truth span {
+
+            display: inline-block;
+
+            animation:
+                softPulse 2s infinite;
+
+        }
+
+
+        @keyframes softPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.03);
+            }
+
+        }
+
+
+        /* =====================================================
+           BUTTONS
+        ===================================================== */
+
+        .buttons {
+
+            position: relative;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 30px;
+
+            margin-top: 30px;
+
+            min-height: 65px;
+
+        }
+
+
+        button {
+
+            font-family:
+                "Libre Baskerville",
+                Georgia,
+                serif;
+
+            cursor: pointer;
+
+            border: none;
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+
+        }
+
+
+        .yes-button {
+
+            position: relative;
+
+            z-index: 20;
+
+            padding:
+                15px 28px;
+
+            border-radius: 40px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #b84460,
+                    #8c3650
+                );
+
+            color: white;
+
+            font-size: 14px;
+
+            box-shadow:
+                0 10px 25px
+                rgba(140, 54, 80, 0.28);
+
+        }
+
+
+        .yes-button:hover {
+
+            transform: scale(1.08);
+
+            box-shadow:
+                0 14px 30px
+                rgba(140, 54, 80, 0.38);
+
+        }
+
+
+        .no-button {
+
+            position: relative;
+
+            z-index: 20;
+
+            padding:
+                14px 25px;
+
+            border-radius: 40px;
+
+            background:
+                #f6cdd5;
+
+            color: #793e4e;
+
+            font-size: 13px;
+
+            box-shadow:
+                0 7px 18px
+                rgba(130, 50, 70, 0.13);
+
+        }
+
+
+        .no-button:hover {
+
+            background: #f4b8c4;
+
+        }
+
+
+        /* =====================================================
+           PANDA
+        ===================================================== */
+
+        .panda {
+
+            position: fixed;
+
+            z-index: 15;
+
+            left: 7vw;
+
+            bottom: 9vh;
+
+            width: 135px;
+
+            height: 160px;
+
+            transition:
+                left 0.8s ease,
+                top 0.8s ease,
+                transform 0.8s ease;
+
+            pointer-events: none;
+
+            animation:
+                pandaBounce 2.2s ease-in-out infinite;
+
+        }
+
+
+        @keyframes pandaBounce {
+
+            0%,
+            100% {
+
+                transform:
+                    translateY(0)
+                    rotate(-2deg);
+
+            }
+
+            50% {
+
+                transform:
+                    translateY(-12px)
+                    rotate(2deg);
+
+            }
+
+        }
+
+
+        /* panda body */
+
+        .panda-body {
+
+            position: absolute;
+
+            bottom: 0;
+
+            left: 22px;
+
+            width: 90px;
+
+            height: 100px;
+
+            background: #f9f5ef;
+
+            border-radius:
+                45% 45% 35% 35%;
+
+            box-shadow:
+                0 10px 18px
+                rgba(60, 40, 40, 0.18);
+
+            border: 2px solid #352d2e;
+
+        }
+
+
+        /* black arms */
+
+        .arm {
+
+            position: absolute;
+
+            width: 35px;
+
+            height: 70px;
+
+            background: #292426;
+
+            border-radius: 50%;
+
+            top: 42px;
+
+        }
+
+
+        .arm.left {
+
+            left: 0;
+
+            transform:
+                rotate(35deg);
+
+        }
+
+
+        .arm.right {
+
+            right: 0;
+
+            transform:
+                rotate(-35deg);
+
+        }
+
+
+        /* panda head */
+
+        .panda-head {
+
+            position: absolute;
+
+            left: 13px;
+
+            top: 5px;
+
+            width: 110px;
+
+            height: 95px;
+
+            border-radius: 50%;
+
+            background: #faf7f1;
+
+            border: 2px solid #352d2e;
+
+            z-index: 4;
+
+        }
+
+
+        /* ears */
+
+        .ear {
+
+            position: absolute;
+
+            width: 35px;
+
+            height: 35px;
+
+            border-radius: 50%;
+
+            background: #292426;
+
+            top: -10px;
+
+        }
+
+
+        .ear.left {
+
+            left: -5px;
+
+        }
+
+
+        .ear.right {
+
+            right: -5px;
+
+        }
+
+
+        /* eyes */
+
+        .eye {
+
+            position: absolute;
+
+            top: 31px;
+
+            width: 28px;
+
+            height: 36px;
+
+            background: #292426;
+
+            border-radius: 50%;
+
+            transform: rotate(25deg);
+
+        }
+
+
+        .eye.left {
+
+            left: 19px;
+
+        }
+
+
+        .eye.right {
+
+            right: 19px;
+
+            transform:
+                rotate(-25deg);
+
+        }
+
+
+        .eye::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 8px;
+
+            height: 8px;
+
+            background: white;
+
+            border-radius: 50%;
+
+            top: 7px;
+
+            left: 8px;
+
+        }
+
+
+        /* nose */
+
+        .nose {
+
+            position: absolute;
+
+            top: 57px;
+
+            left: 44px;
+
+            width: 21px;
+
+            height: 15px;
+
+            background: #292426;
+
+            border-radius: 50%;
+
+        }
+
+
+        /* blush */
+
+        .blush {
+
+            position: absolute;
+
+            width: 17px;
+
+            height: 9px;
+
+            border-radius: 50%;
+
+            background: #f29baa;
+
+            opacity: 0.7;
+
+            top: 61px;
+
+        }
+
+
+        .blush.left {
+
+            left: 12px;
+
+        }
+
+
+        .blush.right {
+
+            right: 12px;
+
+        }
+
+
+        /* panda sign */
+
+        .panda-sign {
+
+            position: absolute;
+
+            z-index: 10;
+
+            top: 95px;
+
+            left: -22px;
+
+            width: 180px;
+
+            padding: 9px;
+
+            text-align: center;
+
+            background: #f4d8aa;
+
+            border:
+                2px solid
+                #b98758;
+
+            box-shadow:
+                0 5px 12px
+                rgba(70, 40, 30, 0.18);
+
+            font-family: "Caveat", cursive;
+
+            font-size: 18px;
+
+            line-height: 1.1;
+
+            transform: rotate(-4deg);
+
+        }
+
+
+        /* =====================================================
+           PANDA MESSAGE
+        ===================================================== */
+
+        .panda-message {
+
+            position: fixed;
+
+            z-index: 16;
+
+            left: 7vw;
+
+            bottom: 4vh;
+
+            font-family: "Caveat", cursive;
+
+            font-size: 21px;
+
+            color: #70404d;
+
+            transform: rotate(-3deg);
+
+            animation:
+                messageWiggle 3s infinite;
+
+        }
+
+
+        @keyframes messageWiggle {
+
+            0%,
+            100% {
+                transform: rotate(-3deg);
+            }
+
+            50% {
+                transform: rotate(3deg);
+            }
+
+        }
+
+
+        /* =====================================================
+           LITTLE ARROW
+        ===================================================== */
+
+        .arrow-note {
+
+            position: fixed;
+
+            z-index: 10;
+
+            right: 7vw;
+
+            bottom: 5vh;
+
+            font-family: "Caveat", cursive;
+
+            font-size: 22px;
+
+            color: #77434e;
+
+            transform: rotate(-7deg);
+
+        }
+
+
+        .arrow-note span {
+
+            color: #d75b75;
+
+        }
+
+
+        /* =====================================================
+           POPUP
+        ===================================================== */
+
+        .overlay {
+
+            position: fixed;
+
+            z-index: 100;
+
+            inset: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                rgba(45, 20, 30, 0.63);
+
+            backdrop-filter: blur(8px);
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transition: 0.5s;
+
+        }
+
+
+        .overlay.show {
+
+            opacity: 1;
+
+            visibility: visible;
+
+        }
+
+
+        .popup {
+
+            width: min(480px, 88vw);
+
+            padding: 45px 35px;
+
+            border-radius: 10px;
+
+            text-align: center;
+
+            background:
+                #fff9f1;
+
+            box-shadow:
+                0 30px 80px
+                rgba(0, 0, 0, 0.3);
+
+            transform:
+                scale(0.75)
+                translateY(30px);
+
+            transition:
+                0.5s
+                cubic-bezier(.2,.8,.2,1);
+
+        }
+
+
+        .overlay.show .popup {
+
+            transform:
+                scale(1)
+                translateY(0);
+
+        }
+
+
+        .popup-emoji {
+
+            font-size: 58px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .popup h2 {
+
+            font-family: "Caveat", cursive;
+
+            font-size: 44px;
+
+            color: #803d52;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .popup p {
+
+            line-height: 1.9;
+
+            font-size: 14px;
+
+        }
+
+
+        .popup strong {
+
+            color: #9b3e56;
+
+        }
+
+
+        .close-button {
+
+            margin-top: 25px;
+
+            padding:
+                12px 25px;
+
+            border-radius: 30px;
+
+            color: white;
+
+            background: #873d52;
+
+        }
+
+
+        /* =====================================================
+           CELEBRATION
+        ===================================================== */
+
+        .celebrate-heart {
+
+            position: fixed;
+
+            z-index: 200;
+
+            pointer-events: none;
+
+            font-size: 25px;
+
+            animation:
+                celebrate 3s ease-out forwards;
+
+        }
+
+
+        @keyframes celebrate {
+
+            0% {
+
+                transform:
+                    translate(0, 0)
+                    scale(0.5);
+
+                opacity: 0;
+
+            }
+
+            20% {
+
+                opacity: 1;
+
+            }
+
+            100% {
+
+                transform:
+                    translate(
+                        var(--x),
+                        var(--y)
+                    )
+                    rotate(360deg)
+                    scale(1.4);
+
+                opacity: 0;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media(max-width: 800px) {
+
+            .paper {
+
+                width: 88vw;
+
+                min-height: 530px;
+
+                max-height: 75vh;
+
+                padding:
+                    40px 28px;
+
+            }
+
+
+            .panda {
+
+                left: 2vw;
+
+                bottom: 3vh;
+
+                transform: scale(0.7);
+
+            }
+
+
+            .panda-message {
+
+                display: none;
+
+            }
+
+
+            .arrow-note {
+
+                display: none;
+
+            }
+
+
+            .buttons {
+
+                gap: 12px;
+
+            }
+
+
+            .yes-button,
+            .no-button {
+
+                padding:
+                    13px 17px;
+
+                font-size: 12px;
+
+            }
+
+        }
+
+
+        @media(max-width: 500px) {
+
+            .paper {
+
+                width: 92vw;
+
+                min-height: 500px;
+
+                padding:
+                    32px 22px;
+
+            }
+
+
+            h1 {
+
+                font-size: 43px;
+
+            }
+
+
+            .intro {
+
+                font-size: 13px;
+
+            }
+
+
+            .truth-list li {
+
+                font-size: 13px;
+
+            }
+
+
+            .truth {
+
+                font-size: 24px;
+
+            }
+
+
+            .panda {
+
+                opacity: 0.85;
+
+                left: -15px;
+
+                bottom: 2vh;
+
+                transform: scale(0.55);
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         BACKGROUND
+    ===================================================== -->
+
+    <div class="background">
+
+        <div class="glow one"></div>
+
+        <div class="glow two"></div>
+
+    </div>
+
+
+    <!-- =====================================================
+         PANDA
+    ===================================================== -->
+
+    <div class="panda" id="panda">
+
+        <div class="panda-body"></div>
+
+        <div class="arm left"></div>
+
+        <div class="arm right"></div>
+
+
+        <div class="panda-head">
+
+            <div class="ear left"></div>
+
+            <div class="ear right"></div>
+
+            <div class="eye left"></div>
+
+            <div class="eye right"></div>
+
+            <div class="blush left"></div>
+
+            <div class="blush right"></div>
+
+            <div class="nose"></div>
+
+        </div>
+
+
+        <div class="panda-sign">
+
+            Don't run away 🥺<br>
+
+            I just want us<br>
+
+            to be okay ❤️
+
+        </div>
+
+    </div>
+
+
+    <div class="panda-message">
+
+        Stop running 😭
+
+    </div>
+
+
+    <div class="arrow-note">
+
+        <span>←</span>
+        I know you're pretending not to care 😌
+
+    </div>
+
+
+    <!-- =====================================================
+         MAIN PAGE
+    ===================================================== -->
+
+    <main class="page">
+
+
+        <section class="paper">
+
+
+            <div class="content">
+
+
+                <div class="small-title">
+
+                    A little something I wanted to say...
+
+                </div>
+
+
+                <h1>
+
+                    Then let's talk
+
+                    <span class="heart-title">
+
+                        ❤️
+
+                    </span>
+
+                </h1>
+
+
+                <p class="intro">
+
+                    No pressure.
+
+                    <br>
+
+                    No expectations.
+
+                    <br><br>
+
+                    Just an honest conversation,
+
+                    and maybe a chance to understand
+
+                    each other a little better.
+
+                </p>
+
+
+                <div class="divider">
+
+                    ❤️
+
+                </div>
+
+
+                <ul class="truth-list">
+
+                    <li>
+
+                        Yes, sometimes I mess up.
+
+                    </li>
+
+                    <li>
+
+                        Yes, I overthink.
+
+                    </li>
+
+                    <li>
+
+                        Yes, I react.
+
+                    </li>
+
+                    <li>
+
+                        Yes, I care... a lot.
+
+                    </li>
+
+                </ul>
+
+
+                <p class="truth">
+
+                    But one thing is
+
+                    <span>
+
+                        100% true —
+
+                    </span>
+
+                    <br>
+
+                    my love for you
+
+                    <span>
+
+                        is not fake.
+
+                    </span>
+
+                    ❤️
+
+                </p>
+
+
+                <div class="divider">
+
+                    💗
+
+                </div>
+
+
+                <p class="intro">
+
+                    I don't want to prove who is right.
+
+                    <br>
+
+                    I don't want to win.
+
+                    <br><br>
+
+                    I just don't want something meaningful
+
+                    to disappear because we couldn't
+
+                    take one honest step toward each other.
+
+                </p>
+
+
+                <!-- BUTTONS -->
+
+                <div class="buttons">
+
+
+                    <button
+                        class="yes-button"
+                        onclick="sayYes()"
+                    >
+
+                        Yes, let's talk ❤️
+
+                    </button>
+
+
+                    <button
+                        class="no-button"
+                        id="noButton"
+                        onmouseenter="runAway()"
+                        onclick="runAway()"
+                    >
+
+                        Not yet 🙈
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =====================================================
+         POPUP
+    ===================================================== -->
+
+    <div
+        class="overlay"
+        id="overlay"
+    >
+
+
+        <div class="popup">
+
+
+            <div class="popup-emoji">
+
+                🥹❤️
+
+            </div>
+
+
+            <h2>
+
+                Then let's talk
+
+            </h2>
+
+
+            <p>
+
+                I don't need everything to be perfect.
+
+                <br><br>
+
+                I just want us to be honest with each other.
+
+                <br><br>
+
+                I know I have my flaws.
+
+                I know I make mistakes.
+
+                <br><br>
+
+                But please never think
+
+                <strong>
+
+                    my love for you was fake.
+
+                </strong>
+
+                <br><br>
+
+                If we still mean something to each other,
+
+                let's talk.
+
+            </p>
+
+
+            <button
+                class="close-button"
+                onclick="closePopup()"
+            >
+
+                Okay ❤️
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+
+        /* =================================================
+           FLOATING HEARTS
+        ================================================= */
+
+        const background =
+            document.querySelector(".background");
+
+
+        const heartCharacters = [
+
+            "❤️",
+            "💕",
+            "💗",
+            "💖",
+            "♡",
+            "✦"
+
+        ];
+
+
+        function createHeart() {
+
+
+            const heart =
+                document.createElement("div");
+
+
+            heart.className =
+                "floating-heart";
+
+
+            heart.innerHTML =
+                heartCharacters[
+                    Math.floor(
+                        Math.random()
+                        *
+                        heartCharacters.length
+                    )
+                ];
+
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+
+            heart.style.fontSize =
+                (14 + Math.random() * 22)
+                + "px";
+
+
+            const duration =
+                7 + Math.random() * 7;
+
+
+            heart.style.animationDuration =
+                duration + "s";
+
+
+            background.appendChild(heart);
+
+
+            setTimeout(
+                () => heart.remove(),
+                duration * 1000
+            );
+
+        }
+
+
+        setInterval(
+            createHeart,
+            700
+        );
+
+
+        for (
+            let i = 0;
+            i < 15;
+            i++
+        ) {
+
+            setTimeout(
+                createHeart,
+                i * 250
+            );
+
+        }
+
+
+        /* =================================================
+           MOVING PANDA
+        ================================================= */
+
+        const panda =
+            document.getElementById("panda");
+
+
+        let pandaMoving =
+            false;
+
+
+        function movePanda() {
+
+
+            const maxX =
+                window.innerWidth
+                - 160;
+
+
+            const maxY =
+                window.innerHeight
+                - 210;
+
+
+            const x =
+                Math.max(
+                    10,
+                    Math.random() * maxX
+                );
+
+
+            const y =
+                Math.max(
+                    80,
+                    Math.random() * maxY
+                );
+
+
+            panda.style.left =
+                x + "px";
+
+
+            panda.style.top =
+                y + "px";
+
+
+            panda.style.bottom =
+                "auto";
+
+
+        }
+
+
+        /* Panda moves every few seconds */
+
+        setInterval(
+            movePanda,
+            4500
+        );
+
+
+        /* First move */
+
+        setTimeout(
+            movePanda,
+            1800
+        );
+
+
+        /* =================================================
+           NO BUTTON RUNS AWAY
+        ================================================= */
+
+        const noButton =
+            document.getElementById(
+                "noButton"
+            );
+
+
+        let noCount = 0;
+
+
+        function runAway() {
+
+
+            noCount++;
+
+
+            const maxX =
+                Math.min(
+                    180,
+                    window.innerWidth * 0.25
+                );
+
+
+            const maxY =
+                Math.min(
+                    100,
+                    window.innerHeight * 0.12
+                );
+
+
+            const x =
+                (Math.random() * maxX * 2)
+                - maxX;
+
+
+            const y =
+                (Math.random() * maxY * 2)
+                - maxY;
+
+
+            noButton.style.transform =
+                `translate(${x}px, ${y}px) rotate(${Math.random() * 10 - 5}deg)`;
+
+
+            const messages = [
+
+                "Not so fast 🙈",
+
+                "Nope 😭",
+
+                "Try again 😂",
+
+                "You can't escape 😌",
+
+                "Panda says NO 😭🐼",
+
+                "Come onnn ❤️",
+
+                "Just talk to me 🥺"
+
+            ];
+
+
+            noButton.innerText =
+                messages[
+                    noCount %
+                    messages.length
+                ];
+
+
+            movePanda();
+
+        }
+
+
+        /* =================================================
+           YES
+        ================================================= */
+
+        function sayYes() {
+
+
+            createCelebration();
+
+
+            setTimeout(
+                () => {
+
+                    document
+                        .getElementById("overlay")
+                        .classList
+                        .add("show");
+
+                },
+                700
+            );
+
+        }
+
+
+        /* =================================================
+           CLOSE POPUP
+        ================================================= */
+
+        function closePopup() {
+
+
+            document
+                .getElementById("overlay")
+                .classList
+                .remove("show");
+
+        }
+
+
+        /* =================================================
+           HEART CELEBRATION
+        ================================================= */
+
+        function createCelebration() {
+
+
+            for (
+                let i = 0;
+                i < 55;
+                i++
+            ) {
+
+
+                setTimeout(
+                    () => {
+
+
+                        const heart =
+                            document.createElement("div");
+
+
+                        heart.className =
+                            "celebrate-heart";
+
+
+                        heart.innerHTML =
+                            heartCharacters[
+                                Math.floor(
+                                    Math.random()
+                                    *
+                                    heartCharacters.length
+                                )
+                            ];
+
+
+                        heart.style.left =
+                            "50vw";
+
+
+                        heart.style.top =
+                            "50vh";
+
+
+                        heart.style.setProperty(
+                            "--x",
+                            (
+                                Math.random() * 700
+                                - 350
+                            ) + "px"
+                        );
+
+
+                        heart.style.setProperty(
+                            "--y",
+                            (
+                                Math.random() * 600
+                                - 350
+                            ) + "px"
+                        );
+
+
+                        document.body.appendChild(
+                            heart
+                        );
+
+
+                        setTimeout(
+                            () =>
+                                heart.remove(),
+                            3000
+                        );
+
+
+                    },
+                    i * 30
+                );
+
+            }
+
+        }
+
+
+        /* =================================================
+           KEYBOARD
+        ================================================= */
+
+        document.addEventListener(
+            "keydown",
+            function(event) {
+
+
+                if (
+                    event.key === "Escape"
+                ) {
+
+                    closePopup();
+
+                }
+
+
+            }
+        );
+
+
+    </script>
+
+
+</body>
+
+</html>
