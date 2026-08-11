@@ -651,325 +651,136 @@
 
 
         /* =====================================================
-           PANDA
+           SINGLE EMOJI DUCK
         ===================================================== */
 
-        .panda {
+        .duck {
 
             position: fixed;
 
             z-index: 15;
 
             left: 7vw;
+            bottom: 8vh;
 
-            bottom: 9vh;
+            font-size: 120px;
+            line-height: 1;
 
-            width: 135px;
+            cursor: pointer;
 
-            height: 160px;
+            user-select: none;
 
             transition:
                 left 0.8s ease,
                 top 0.8s ease,
-                transform 0.8s ease;
-
-            pointer-events: none;
+                transform 0.5s ease;
 
             animation:
-                pandaBounce 2.2s ease-in-out infinite;
+                duckBounce 2.6s ease-in-out infinite;
+
+            filter:
+                drop-shadow(0 12px 15px rgba(70, 40, 30, 0.25));
 
         }
 
 
-        @keyframes pandaBounce {
+        .duck:hover {
+
+            transform: scale(1.08) rotate(-4deg);
+
+        }
+
+
+        @keyframes duckBounce {
 
             0%,
             100% {
-
-                transform:
-                    translateY(0)
-                    rotate(-2deg);
-
+                transform: translateY(0) rotate(-2deg);
             }
 
             50% {
-
-                transform:
-                    translateY(-12px)
-                    rotate(2deg);
-
+                transform: translateY(-10px) rotate(2deg);
             }
 
         }
 
 
-        /* panda body */
+        .duck.dancing {
 
-        .panda-body {
-
-            position: absolute;
-
-            bottom: 0;
-
-            left: 22px;
-
-            width: 90px;
-
-            height: 100px;
-
-            background: #f9f5ef;
-
-            border-radius:
-                45% 45% 35% 35%;
-
-            box-shadow:
-                0 10px 18px
-                rgba(60, 40, 40, 0.18);
-
-            border: 2px solid #352d2e;
+            animation:
+                duckDance 0.5s ease-in-out 6;
 
         }
 
 
-        /* black arms */
+        @keyframes duckDance {
 
-        .arm {
+            0% {
+                transform:
+                    translateY(0)
+                    rotate(0deg)
+                    scale(1);
+            }
 
-            position: absolute;
+            20% {
+                transform:
+                    translateY(-25px)
+                    rotate(-18deg)
+                    scale(1.1);
+            }
 
-            width: 35px;
+            40% {
+                transform:
+                    translateY(0)
+                    rotate(16deg)
+                    scale(1.05);
+            }
 
-            height: 70px;
+            60% {
+                transform:
+                    translateY(-18px)
+                    rotate(-14deg)
+                    scale(1.1);
+            }
 
-            background: #292426;
+            80% {
+                transform:
+                    translateY(0)
+                    rotate(10deg)
+                    scale(1.05);
+            }
 
-            border-radius: 50%;
-
-            top: 42px;
-
-        }
-
-
-        .arm.left {
-
-            left: 0;
-
-            transform:
-                rotate(35deg);
-
-        }
-
-
-        .arm.right {
-
-            right: 0;
-
-            transform:
-                rotate(-35deg);
-
-        }
-
-
-        /* panda head */
-
-        .panda-head {
-
-            position: absolute;
-
-            left: 13px;
-
-            top: 5px;
-
-            width: 110px;
-
-            height: 95px;
-
-            border-radius: 50%;
-
-            background: #faf7f1;
-
-            border: 2px solid #352d2e;
-
-            z-index: 4;
+            100% {
+                transform:
+                    translateY(0)
+                    rotate(0deg)
+                    scale(1);
+            }
 
         }
 
 
-        /* ears */
-
-        .ear {
-
-            position: absolute;
-
-            width: 35px;
-
-            height: 35px;
-
-            border-radius: 50%;
-
-            background: #292426;
-
-            top: -10px;
-
-        }
-
-
-        .ear.left {
-
-            left: -5px;
-
-        }
-
-
-        .ear.right {
-
-            right: -5px;
-
-        }
-
-
-        /* eyes */
-
-        .eye {
-
-            position: absolute;
-
-            top: 31px;
-
-            width: 28px;
-
-            height: 36px;
-
-            background: #292426;
-
-            border-radius: 50%;
-
-            transform: rotate(25deg);
-
-        }
-
-
-        .eye.left {
-
-            left: 19px;
-
-        }
-
-
-        .eye.right {
-
-            right: 19px;
-
-            transform:
-                rotate(-25deg);
-
-        }
-
-
-        .eye::after {
-
-            content: "";
-
-            position: absolute;
-
-            width: 8px;
-
-            height: 8px;
-
-            background: white;
-
-            border-radius: 50%;
-
-            top: 7px;
-
-            left: 8px;
-
-        }
-
-
-        /* nose */
-
-        .nose {
-
-            position: absolute;
-
-            top: 57px;
-
-            left: 44px;
-
-            width: 21px;
-
-            height: 15px;
-
-            background: #292426;
-
-            border-radius: 50%;
-
-        }
-
-
-        /* blush */
-
-        .blush {
-
-            position: absolute;
-
-            width: 17px;
-
-            height: 9px;
-
-            border-radius: 50%;
-
-            background: #f29baa;
-
-            opacity: 0.7;
-
-            top: 61px;
-
-        }
-
-
-        .blush.left {
-
-            left: 12px;
-
-        }
-
-
-        .blush.right {
-
-            right: 12px;
-
-        }
-
-
-        /* panda sign */
-
-        .panda-sign {
+        .duck-sign {
 
             position: absolute;
 
             z-index: 10;
 
-            top: 95px;
+            top: 100px;
+            left: -20px;
 
-            left: -22px;
+            width: 190px;
 
-            width: 180px;
-
-            padding: 9px;
+            padding: 10px 12px;
 
             text-align: center;
 
-            background: #f4d8aa;
+            background: #f7ddb0;
 
-            border:
-                2px solid
-                #b98758;
+            border: 2px solid #b98758;
 
             box-shadow:
-                0 5px 12px
-                rgba(70, 40, 30, 0.18);
+                0 6px 14px rgba(70, 40, 30, 0.18);
 
             font-family: "Caveat", cursive;
 
@@ -977,49 +788,9 @@
 
             line-height: 1.1;
 
+            color: #664536;
+
             transform: rotate(-4deg);
-
-        }
-
-
-        /* =====================================================
-           PANDA MESSAGE
-        ===================================================== */
-
-        .panda-message {
-
-            position: fixed;
-
-            z-index: 16;
-
-            left: 7vw;
-
-            bottom: 4vh;
-
-            font-family: "Caveat", cursive;
-
-            font-size: 21px;
-
-            color: #70404d;
-
-            transform: rotate(-3deg);
-
-            animation:
-                messageWiggle 3s infinite;
-
-        }
-
-
-        @keyframes messageWiggle {
-
-            0%,
-            100% {
-                transform: rotate(-3deg);
-            }
-
-            50% {
-                transform: rotate(3deg);
-            }
 
         }
 
@@ -1263,20 +1034,13 @@
             }
 
 
-            .panda {
+            .duck {
 
                 left: 2vw;
 
                 bottom: 3vh;
 
-                transform: scale(0.7);
-
-            }
-
-
-            .panda-message {
-
-                display: none;
+                font-size: 85px;
 
             }
 
@@ -1350,15 +1114,22 @@
             }
 
 
-            .panda {
+            .duck {
 
-                opacity: 0.85;
+                opacity: 0.9;
 
-                left: -15px;
+                left: -5px;
 
                 bottom: 2vh;
 
-                transform: scale(0.55);
+                font-size: 65px;
+
+            }
+
+
+            .duck-sign {
+
+                display: none;
 
             }
 
@@ -1386,61 +1157,25 @@
 
 
     <!-- =====================================================
-         PANDA
+         SINGLE DUCK (emoji, no external image/sound files needed)
     ===================================================== -->
 
-    <div class="panda" id="panda">
+    <div class="duck" id="duck" onclick="duckVoice()" title="Click the duck 🦆">
 
-        <div class="panda-body"></div>
+        🦆
 
-        <div class="arm left"></div>
-
-        <div class="arm right"></div>
-
-
-        <div class="panda-head">
-
-            <div class="ear left"></div>
-
-            <div class="ear right"></div>
-
-            <div class="eye left"></div>
-
-            <div class="eye right"></div>
-
-            <div class="blush left"></div>
-
-            <div class="blush right"></div>
-
-            <div class="nose"></div>
-
-        </div>
-
-
-        <div class="panda-sign">
-
-            Don't run away 🥺<br>
-
-            I just want us<br>
-
-            to be okay ❤️
-
+        <div class="duck-sign">
+            No pressure 🥺<br>
+            Take your time<br>
+            I'm still here ❤️
         </div>
 
     </div>
-
-
-    <div class="panda-message">
-
-        Stop running 😭
-
-    </div>
-
 
     <div class="arrow-note">
 
         <span>←</span>
-        I know you're pretending not to care 😌
+        Whenever you're ready 🤍
 
     </div>
 
@@ -1467,7 +1202,7 @@
 
                 <h1>
 
-                    Then let's talk
+                    Can we start fresh?
 
                     <span class="heart-title">
 
@@ -1479,21 +1214,12 @@
 
 
                 <p class="intro">
-
-                    No pressure.
-
+                    I'm not asking you to forget everything.
                     <br>
-
-                    No expectations.
-
+                    I'm not asking you to ignore how you felt.
                     <br><br>
-
-                    Just an honest conversation,
-
-                    and maybe a chance to understand
-
-                    each other a little better.
-
+                    I just want one honest chance
+                    to let you see me beyond my past.
                 </p>
 
 
@@ -1534,27 +1260,16 @@
 
 
                 <p class="truth">
-
-                    But one thing is
-
-                    <span>
-
-                        100% true —
-
-                    </span>
-
+                    I know I have made mistakes.
                     <br>
-
-                    my love for you
-
+                    But please don't judge everything about me
+                    <br>
+                    only by the things I got wrong.
+                    <br><br>
                     <span>
-
-                        is not fake.
-
+                        My feelings for you were never fake.
                     </span>
-
                     ❤️
-
                 </p>
 
 
@@ -1566,21 +1281,34 @@
 
 
                 <p class="intro">
-
-                    I don't want to prove who is right.
-
-                    <br>
-
-                    I don't want to win.
-
+                    I know there have been a lot of things —
+                    things from my past, things we've fought about,
+                    misunderstandings, and moments that may not have
+                    made sense to you.
                     <br><br>
-
-                    I just don't want something meaningful
-
-                    to disappear because we couldn't
-
-                    take one honest step toward each other.
-
+                    We can fight about them, we can talk about them,
+                    and you can question me about them.
+                    <br><br>
+                    But I don't want to create some perfect version
+                    of myself just to make you stay.
+                    <br><br>
+                    I don't want to lie about anything,
+                    and I don't want to give you illogical explanations
+                    just to prove that I'm right.
+                    <br><br>
+                    I would rather be honest about what I did,
+                    what I didn't do, where I was wrong,
+                    and what I genuinely feel.
+                    <br><br>
+                    I'm not asking you to ignore my past.
+                    I'm only asking you not to let my past
+                    decide everything about who I am today.
+                    <br><br>
+                    My intention is not to force you at all.
+                    <br><br>
+                    If you ever feel like giving this
+                    one more chance, let's leave the old
+                    thoughts behind and have a fresh start.
                 </p>
 
 
@@ -1606,7 +1334,7 @@
                         onclick="runAway()"
                     >
 
-                        Not yet 🙈
+                        Maybe later 🌷
 
                     </button>
 
@@ -1635,63 +1363,45 @@
 
         <div class="popup">
 
-
             <div class="popup-emoji">
-
-                🥹❤️
-
+                🦆❤️
             </div>
 
-
             <h2>
-
-                Then let's talk
-
+                One more chance?
             </h2>
 
-
             <p>
-
-                I don't need everything to be perfect.
-
+                I'm not asking you to forget the past,
+                or to pretend that nothing happened.
                 <br><br>
-
-                I just want us to be honest with each other.
-
+                I know I have made mistakes.
+                I know there are things you didn't like,
+                and I understand why they affected you.
                 <br><br>
-
-                I know I have my flaws.
-
-                I know I make mistakes.
-
+                But I also hope you won't judge me only
+                by my past. I can point out things you've done too,
+                but that's not what I want to do.
                 <br><br>
-
-                But please never think
-
                 <strong>
-
-                    my love for you was fake.
-
+                    I'm not here to force you into anything.
                 </strong>
-
                 <br><br>
-
-                If we still mean something to each other,
-
-                let's talk.
-
+                If somewhere inside you, you still feel
+                that this means something, let's put
+                those thoughts aside and give ourselves
+                a fresh start.
+                <br><br>
+                No pressure. No promises.
+                Just a fresh us.
             </p>
-
 
             <button
                 class="close-button"
                 onclick="closePopup()"
             >
-
-                Okay ❤️
-
+                Let's talk ❤️
             </button>
-
 
         </div>
 
@@ -1796,150 +1506,133 @@
 
 
         /* =================================================
-           MOVING PANDA
+           DUCK MOVEMENT + VOICE
         ================================================= */
 
-        const panda =
-            document.getElementById("panda");
+        const duck =
+            document.getElementById("duck");
 
-
-        let pandaMoving =
-            false;
-
-
-        function movePanda() {
-
+        function moveDuck() {
 
             const maxX =
-                window.innerWidth
-                - 160;
-
+                Math.max(20, window.innerWidth - 150);
 
             const maxY =
-                window.innerHeight
-                - 210;
-
+                Math.max(120, window.innerHeight - 200);
 
             const x =
-                Math.max(
-                    10,
-                    Math.random() * maxX
-                );
-
+                Math.max(10, Math.random() * maxX);
 
             const y =
-                Math.max(
-                    80,
-                    Math.random() * maxY
+                Math.max(80, Math.random() * maxY);
+
+            duck.style.left = x + "px";
+            duck.style.top = y + "px";
+            duck.style.bottom = "auto";
+        }
+
+        setInterval(moveDuck, 6500);
+        setTimeout(moveDuck, 1800);
+
+        function duckVoice() {
+
+            const AudioCtx =
+                window.AudioContext || window.webkitAudioContext;
+
+            if (!AudioCtx) return;
+
+            if (!window._duckAudioCtx) {
+                window._duckAudioCtx = new AudioCtx();
+            }
+
+            const ctx = window._duckAudioCtx;
+
+            if (ctx.state === "suspended") {
+                ctx.resume();
+            }
+
+            function quackOnce(startTime, duration, freqStart, freqEnd, volume) {
+
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                const filter = ctx.createBiquadFilter();
+
+                osc.type = "sawtooth";
+
+                osc.frequency.setValueAtTime(freqStart, startTime);
+                osc.frequency.exponentialRampToValueAtTime(
+                    freqEnd,
+                    startTime + duration
                 );
 
+                filter.type = "lowpass";
+                filter.frequency.setValueAtTime(1800, startTime);
+                filter.Q.value = 1.2;
 
-            panda.style.left =
-                x + "px";
+                gain.gain.setValueAtTime(0.0001, startTime);
+                gain.gain.exponentialRampToValueAtTime(
+                    volume,
+                    startTime + duration * 0.25
+                );
+                gain.gain.exponentialRampToValueAtTime(
+                    0.0001,
+                    startTime + duration
+                );
 
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
 
-            panda.style.top =
-                y + "px";
+                osc.start(startTime);
+                osc.stop(startTime + duration + 0.02);
 
+            }
 
-            panda.style.bottom =
-                "auto";
+            const now = ctx.currentTime;
 
+            quackOnce(now, 0.16, 780, 260, 0.35);
+            quackOnce(now + 0.22, 0.13, 700, 240, 0.28);
 
         }
 
 
-        /* Panda moves every few seconds */
-
-        setInterval(
-            movePanda,
-            4500
-        );
-
-
-        /* First move */
-
-        setTimeout(
-            movePanda,
-            1800
-        );
-
-
         /* =================================================
-           NO BUTTON RUNS AWAY
+           MAYBE LATER
         ================================================= */
 
         const noButton =
-            document.getElementById(
-                "noButton"
-            );
-
-
-        let noCount = 0;
-
+            document.getElementById("noButton");
 
         function runAway() {
 
-
-            noCount++;
-
-
-            const maxX =
-                Math.min(
-                    180,
-                    window.innerWidth * 0.25
-                );
-
-
-            const maxY =
-                Math.min(
-                    100,
-                    window.innerHeight * 0.12
-                );
-
-
-            const x =
-                (Math.random() * maxX * 2)
-                - maxX;
-
-
-            const y =
-                (Math.random() * maxY * 2)
-                - maxY;
-
-
-            noButton.style.transform =
-                `translate(${x}px, ${y}px) rotate(${Math.random() * 10 - 5}deg)`;
-
-
             const messages = [
-
-                "Not so fast 🙈",
-
-                "Nope 😭",
-
-                "Try again 😂",
-
-                "You can't escape 😌",
-
-                "Panda says NO 😭🐼",
-
-                "Come onnn ❤️",
-
-                "Just talk to me 🥺"
-
+                "Maybe later 🌷",
+                "Take your time 🤍",
+                "Not ready yet? 🥺",
+                "Okay okay 😭",
+                "I'll wait 🤍"
             ];
-
 
             noButton.innerText =
                 messages[
-                    noCount %
-                    messages.length
+                    Math.floor(
+                        Math.random() * messages.length
+                    )
                 ];
 
+            const buttons = document.querySelector(".buttons");
+            const rect = buttons.getBoundingClientRect();
 
-            movePanda();
+            const maxX = Math.max(0, rect.width - noButton.offsetWidth);
+            const maxY = 45;
 
+            const x = Math.random() * maxX - maxX / 2;
+            const y = Math.random() * maxY - maxY / 2;
+
+            noButton.style.transform =
+                `translate(${x}px, ${y}px)`;
+
+            duckVoice();
         }
 
 
@@ -1949,8 +1642,9 @@
 
         function sayYes() {
 
-
+            duckVoice();
             createCelebration();
+            danceDuck();
 
 
             setTimeout(
@@ -1963,6 +1657,22 @@
 
                 },
                 700
+            );
+
+        }
+
+
+        /* =================================================
+           DUCK DANCE
+        ================================================= */
+
+        function danceDuck() {
+
+            duck.classList.add("dancing");
+
+            setTimeout(
+                () => duck.classList.remove("dancing"),
+                3000
             );
 
         }
@@ -1992,7 +1702,7 @@
 
             for (
                 let i = 0;
-                i < 55;
+                i < 22;
                 i++
             ) {
 
@@ -2058,7 +1768,7 @@
 
 
                     },
-                    i * 30
+                    i * 45
                 );
 
             }
